@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Manage Users - Trekking App{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+    <h2>Manage Trekkers</h2>
+</div>
+
+<form class="d-flex mb-4 w-50" method="GET" action="{{ url_for('admin.manage_users') }}">
+    <input class="form-control me-2" type="search" name="search" placeholder="Search trekkers by name..." value="{{ search }}">
+    <button class="btn btn-outline-primary" type="submit">Search</button>
+    {% if search %}
+    <a href="{{ url_for('admin.manage_users') }}" class="btn btn-outline-secondary ms-2">Clear</a>
+    {% endif %}
+</form>
+
+<div class="table-responsive shadow-sm">
+    <table class="table table-hover table-bordered mb-0 align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td><strong>{{ user.name }}</strong></td>
+                <td>{{ user.email }}</td>
+                <td>
+                    {% if user.is_active %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-danger">Blacklisted</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin.toggle_user_active', user_id=user.id) }}">
+                        {% if user.is_active %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to blacklist this user?');">Blacklist</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-sm btn-outline-success">Activate</button>
+                        {% endif %}
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center py-4 text-muted">No trekkers found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

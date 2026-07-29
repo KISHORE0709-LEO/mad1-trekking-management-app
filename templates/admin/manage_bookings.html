@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Manage Bookings - Trekking App{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+    <h2>Platform Bookings</h2>
+</div>
+
+<div class="table-responsive shadow-sm">
+    <table class="table table-hover table-bordered mb-0 align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Booking ID</th>
+                <th>Trekker Name</th>
+                <th>Trek Name</th>
+                <th>Booking Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>#{{ booking.id }}</td>
+                <td>{{ booking.user.name }}<br><small class="text-muted">{{ booking.user.email }}</small></td>
+                <td>
+                    <a href="{{ url_for('admin.edit_trek', trek_id=booking.trek.id) }}">{{ booking.trek.name }}</a>
+                    <br><small class="text-muted">{{ booking.trek.start_date.strftime('%b %d') }} - {{ booking.trek.end_date.strftime('%b %d, %Y') }}</small>
+                </td>
+                <td>{{ booking.booking_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    {% if booking.status == 'completed' %}
+                        <span class="badge bg-success">{{ booking.status|title }}</span>
+                    {% elif booking.status == 'cancelled' %}
+                        <span class="badge bg-danger">{{ booking.status|title }}</span>
+                    {% else %}
+                        <span class="badge bg-primary">{{ booking.status|title }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center py-4 text-muted">No bookings found on the platform.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

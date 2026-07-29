@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Trekking App{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="border-bottom pb-2">Admin Dashboard</h2>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Summary Cards -->
+    <div class="col-md-3">
+        <div class="card bg-primary text-white shadow h-100">
+            <div class="card-body">
+                <h5 class="card-title">Total Treks</h5>
+                <h2 class="display-5 mb-0">{{ total_treks }}</h2>
+            </div>
+            <div class="card-footer bg-primary border-top border-light border-opacity-25 py-3">
+                <a href="{{ url_for('admin.manage_treks') }}" class="text-white text-decoration-none d-flex justify-content-between align-items-center">
+                    <span>Manage Treks</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-success text-white shadow h-100">
+            <div class="card-body">
+                <h5 class="card-title">Total Trekkers</h5>
+                <h2 class="display-5 mb-0">{{ total_users }}</h2>
+            </div>
+            <div class="card-footer bg-success border-top border-light border-opacity-25 py-3">
+                <a href="{{ url_for('admin.manage_users') }}" class="text-white text-decoration-none d-flex justify-content-between align-items-center">
+                    <span>Manage Users</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark shadow h-100">
+            <div class="card-body">
+                <h5 class="card-title">Total Staff</h5>
+                <h2 class="display-5 mb-0">{{ total_staff }}</h2>
+            </div>
+            <div class="card-footer bg-warning border-top border-dark border-opacity-25 py-3">
+                <a href="{{ url_for('admin.manage_staff') }}" class="text-dark text-decoration-none d-flex justify-content-between align-items-center">
+                    <span>Manage Staff</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-info text-dark shadow h-100">
+            <div class="card-body">
+                <h5 class="card-title">Total Bookings</h5>
+                <h2 class="display-5 mb-0">{{ total_bookings }}</h2>
+            </div>
+            <div class="card-footer bg-info border-top border-dark border-opacity-25 py-3">
+                <a href="{{ url_for('admin.manage_bookings') }}" class="text-dark text-decoration-none d-flex justify-content-between align-items-center">
+                    <span>View Bookings</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
