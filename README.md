@@ -89,4 +89,14 @@ You don't need to learn all of Flask deeply — just these, and you're covered f
 5. Sessions/login: how session['user_id'] works, or Flask-Login's current_user
 
 6. Password hashing: werkzeug.security — generate_password_hash / check_password_hash (don't store plain text passwords, that's an easy viva gotcha)
-Decorators for access control: writing a simple @login_required / @admin_required wrapper
+7. Decorators for access control: writing a simple @login_required / @admin_required wrapper
+
+## Troubleshooting
+
+### Red Lines in VS Code (Import Errors)
+If you see "red squiggly lines" under your `import` statements in VS Code (e.g., `import flask`), it means the editor's Python extension isn't using the environment where your packages are installed.
+
+**To fix this:**
+1. Press `Ctrl + Shift + P` (Windows) or `Cmd + Shift + P` (Mac).
+2. Type **Python: Select Interpreter** and hit Enter.
+3. Select the Python interpreter that corresponds to your `venv` (it should say `('venv': venv)` or similar) or your global Python if you didn't use a virtual environment. The red lines should disappear shortly after.
