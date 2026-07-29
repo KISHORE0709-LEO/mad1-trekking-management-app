@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, redirect, url_for
 from config import Config
 from extensions import db, login_manager
 from models import User
@@ -16,9 +16,20 @@ def create_app(config_class=Config):
     def load_user(user_id):
         return db.session.get(User, int(user_id))
 
-    # Blueprints will be registered here later
-    # from routes.auth import auth_bp
-    # app.register_blueprint(auth_bp)
+    # Register blueprints
+    from routes.auth import auth_bp
+    from routes.admin import admin_bp
+    from routes.staff import staff_bp
+    from routes.trekker import trekker_bp
+    
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(admin_bp)
+    app.register_blueprint(staff_bp)
+    app.register_blueprint(trekker_bp)
+
+    @app.route('/')
+    def index():
+        return redirect(url_for('auth.login'))
 
     return app
 
