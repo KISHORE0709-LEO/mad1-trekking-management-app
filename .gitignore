@@ -1,0 +1,24 @@
+# Environments
+.env
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database
+database.db
+*.sqlite
+*.sqlite3
+*.db
+
+# Flask
+instance/
+.webassets-cache
+
+# OS generated files
+.DS_Store
+Thumbs.db
