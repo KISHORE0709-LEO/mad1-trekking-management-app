@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Browse Treks - Trekking App{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+    <h2>Available Treks</h2>
+    <a href="{{ url_for('trekker.dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+<!-- Search and Filter Form -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body bg-light">
+        <form method="GET" action="{{ url_for('trekker.trek_list') }}" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Search Name</label>
+                <input type="text" class="form-control" name="search" placeholder="E.g., Everest Base Camp" value="{{ search }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Location</label>
+                <select class="form-select" name="location">
+                    <option value="">All Locations</option>
+                    {% for loc in locations %}
+                        <option value="{{ loc }}" {% if location_filter == loc %}selected{% endif %}>{{ loc }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Difficulty</label>
+                <select class="form-select" name="difficulty">
+                    <option value="">All Difficulties</option>
+                    <option value="Easy" {% if difficulty_filter == 'Easy' %}selected{% endif %}>Easy</option>
+                    <option value="Moderate" {% if difficulty_filter == 'Moderate' %}selected{% endif %}>Moderate</option>
+                    <option value="Hard" {% if difficulty_filter == 'Hard' %}selected{% endif %}>Hard</option>
+                    <option value="Extreme" {% if difficulty_filter == 'Extreme' %}selected{% endif %}>Extreme</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Treks Grid -->
+<div class="row g-4">
+    {% for trek in treks %}
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 {% if trek.available_slots == 0 %}opacity-75{% endif %}">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5 class="card-title text-primary">{{ trek.name }}</h5>
+                    <span class="badge {% if trek.difficulty == 'Easy' %}bg-success{% elif trek.difficulty == 'Moderate' %}bg-warning text-dark{% else %}bg-danger{% endif %} align-self-start">
+                        {{ trek.difficulty }}
+                    </span>
+                </div>
+                <h6 class="card-subtitle mb-3 text-muted">📍 {{ trek.location }}</h6>
+                
+                <p class="card-text mb-1"><small class="fw-bold">Duration:</small> {{ trek.duration_days }} Days</p>
+                <p class="card-text mb-1"><small class="fw-bold">Starts:</small> {{ trek.start_date.strftime('%b %d, %Y') }}</p>
+                <p class="card-text mb-3">
+                    <small class="fw-bold">Slots Available:</small> 
+                    <span class="{% if trek.available_slots <= 2 %}text-danger fw-bold{% else %}text-success{% endif %}">
+                        {{ trek.available_slots }}
+                    </span>
+                </p>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                {% if trek.available_slots > 0 %}
+                <form method="POST" action="{{ url_for('trekker.book_trek', trek_id=trek.id) }}">
+                    <button type="submit" class="btn btn-success w-100 shadow-sm">Book This Trek</button>
+                </form>
+                {% else %}
+                <button class="btn btn-secondary w-100" disabled>Fully Booked</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5">
+        <h4 class="text-muted">No open treks match your criteria.</h4>
+        <a href="{{ url_for('trekker.trek_list') }}" class="btn btn-outline-primary mt-3">Clear Filters</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -73,3 +73,20 @@ Follow these steps to set up the project on a new laptop:
    python app.py
    ```
    The app will run in debug mode at `http://127.0.0.1:5000/`.
+
+## What to actually learn, in order
+
+You don't need to learn all of Flask deeply — just these, and you're covered for 90% of viva questions:
+
+1.Python basics you should already have: functions, dicts, lists, classes (for models)
+
+2.Flask routing: @app.route, GET vs POST, request.form
+
+3.Jinja2 templates: {{ }}, {% for %}, {% if %}, {% extends %} (for a shared base layout)
+
+4.SQLAlchemy basics: defining a model class, db.session.add(), .commit(), querying with .filter_by()
+
+5.Sessions/login: how session['user_id'] works, or Flask-Login's current_user
+
+6.Password hashing: werkzeug.security — generate_password_hash / check_password_hash (don't store plain text passwords, that's an easy viva gotcha)
+Decorators for access control: writing a simple @login_required / @admin_required wrapper

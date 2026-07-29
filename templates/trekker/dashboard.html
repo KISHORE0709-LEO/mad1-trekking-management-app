@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard - Trekking App{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+    <h2>My Active Bookings</h2>
+    <div>
+        <a href="{{ url_for('trekker.history') }}" class="btn btn-outline-secondary me-2">View History</a>
+        <a href="{{ url_for('trekker.trek_list') }}" class="btn btn-primary">Browse New Treks</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for booking in active_bookings %}
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 border-start border-success border-4">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">{{ booking.trek.name }}</h5>
+                <span class="badge bg-success">Booked</span>
+            </div>
+            <div class="card-body">
+                <p class="mb-1"><small class="text-muted">Location:</small> {{ booking.trek.location }}</p>
+                <p class="mb-1"><small class="text-muted">Dates:</small> {{ booking.trek.start_date.strftime('%b %d, %Y') }} to {{ booking.trek.end_date.strftime('%b %d, %Y') }}</p>
+                <p class="mb-1"><small class="text-muted">Difficulty:</small> {{ booking.trek.difficulty }}</p>
+                <p class="mb-3"><small class="text-muted">Booked On:</small> {{ booking.booking_date.strftime('%b %d, %Y') }}</p>
+                
+                <hr>
+                
+                <form method="POST" action="{{ url_for('trekker.cancel_booking', booking_id=booking.id) }}" onsubmit="return confirm('Are you sure you want to cancel your booking for {{ booking.trek.name }}?');">
+                    <button type="submit" class="btn btn-outline-danger w-100">Cancel Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5">
+        <div class="card shadow-sm">
+            <div class="card-body py-5">
+                <h3 class="text-muted mb-3">You don't have any active bookings</h3>
+                <a href="{{ url_for('trekker.trek_list') }}" class="btn btn-primary btn-lg mt-2">Explore Available Treks</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

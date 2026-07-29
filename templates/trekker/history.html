@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Booking History - Trekking App{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+    <h2>My Booking History</h2>
+    <a href="{{ url_for('trekker.dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+<div class="table-responsive shadow-sm">
+    <table class="table table-hover table-bordered mb-0 align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Booking ID</th>
+                <th>Trek Name</th>
+                <th>Location</th>
+                <th>Dates</th>
+                <th>Booking Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>#{{ booking.id }}</td>
+                <td><strong>{{ booking.trek.name }}</strong></td>
+                <td>{{ booking.trek.location }}</td>
+                <td>{{ booking.trek.start_date.strftime('%b %d, %Y') }} to {{ booking.trek.end_date.strftime('%b %d, %Y') }}</td>
+                <td>{{ booking.booking_date.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    {% if booking.status == 'completed' %}
+                        <span class="badge bg-success">Completed</span>
+                    {% elif booking.status == 'cancelled' %}
+                        <span class="badge bg-danger">Cancelled</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center py-4 text-muted">You have no past or cancelled bookings.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
