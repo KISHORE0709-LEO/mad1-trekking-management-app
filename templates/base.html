@@ -42,8 +42,11 @@
                         <li class="nav-item d-flex align-items-center me-3">
                             <span class="text-light opacity-75 small">Logged in as {{ current_user.name }} ({{ current_user.role|title }})</span>
                         </li>
+                        <li class="nav-item me-2">
+                            <a class="btn btn-outline-light btn-sm mt-1" href="{{ url_for('auth.profile') }}">Profile</a>
+                        </li>
                         <li class="nav-item">
-                            <a class="btn btn-outline-light btn-sm mt-1" href="{{ url_for('auth.logout') }}">Logout</a>
+                            <a class="btn btn-outline-danger btn-sm mt-1" href="{{ url_for('auth.logout') }}">Logout</a>
                         </li>
                     {% else %}
                         <li class="nav-item">

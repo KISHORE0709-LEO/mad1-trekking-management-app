@@ -83,6 +83,46 @@ def logout():
     flash('You have been logged out.', 'info')
     return redirect(url_for('auth.login'))
 
+@auth_bp.route('/profile', methods=['GET', 'POST'])
+@login_required
+def profile():
+    if request.method == 'POST':
+        name = request.form.get('name', '').strip()
+        email = request.form.get('email', '').strip()
+        contact = request.form.get('contact', '').strip()
+        current_password = request.form.get('current_password', '')
+        new_password = request.form.get('new_password', '')
+
+        if not name or not email:
+            flash('Name and Email are required fields.', 'error')
+            return redirect(url_for('auth.profile'))
+
+        # Check if email is being changed and if it is already taken
+        if email != current_user.email:
+            existing_user = User.query.filter(User.email == email, User.id != current_user.id).first()
+            if existing_user:
+                flash('That email address is already in use by another account.', 'error')
+                return redirect(url_for('auth.profile'))
+
+        # Handle password change if attempted
+        if new_password:
+            if not current_password or not check_password_hash(current_user.password_hash, current_password):
+                flash('Incorrect current password. Password was not updated.', 'error')
+                return redirect(url_for('auth.profile'))
+            current_user.password_hash = generate_password_hash(new_password)
+
+        current_user.name = name
+        current_user.email = email
+
+        if current_user.role == 'staff' and current_user.staff_profile:
+            current_user.staff_profile.contact = contact
+
+        db.session.commit()
+        flash('Profile updated successfully!', 'success')
+        return redirect(url_for('auth.profile'))
+
+    return render_template('auth/profile.html')
+
 def redirect_based_on_role(role):
     if role == 'admin':
         return redirect(url_for('admin.dashboard'))

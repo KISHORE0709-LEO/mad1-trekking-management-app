@@ -16,16 +16,16 @@ def dashboard():
 @trekker_bp.route('/treks')
 @trekker_required
 def trek_list():
-    search = request.args.get('search', '')
-    location = request.args.get('location', '')
-    difficulty = request.args.get('difficulty', '')
+    search = request.args.get('search', '').strip()
+    location = request.args.get('location', '').strip()
+    difficulty = request.args.get('difficulty', '').strip()
     
     query = Trek.query.filter_by(status='open')
     
     if search:
-        query = query.filter(Trek.name.ilike(f'%{search}%'))
+        query = query.filter(Trek.name.ilike(f'%{search}%') | Trek.location.ilike(f'%{search}%'))
     if location:
-        query = query.filter(Trek.location.ilike(f'%{location}%'))
+        query = query.filter(Trek.location == location)
     if difficulty:
         query = query.filter(Trek.difficulty == difficulty)
         
